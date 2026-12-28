@@ -77,6 +77,10 @@ h1{font-size:clamp(20px,5.5vw,30px);color:#f0abfc;text-shadow:0 0 24px #a855f7;t
 
 .page.singer img,.page.organ img{animation:slowZoom 9s ease-in-out infinite alternate}
 @keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+
+.typing{white-space:pre-line}
+.typing::after{content:'▌';color:#facc15;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -156,10 +160,28 @@ const pages=[...document.querySelectorAll('.page')];
 const dots=document.getElementById('dots');
 let cur=0;
 pages.forEach(()=>dots.appendChild(document.createElement('i')));
+let typeTimers=[];
+function typePage(page){
+  typeTimers.forEach(clearTimeout);typeTimers=[];
+  const els=[...page.querySelectorAll('.role,.name,.work,.extra,.badge,.date')];
+  let delay=350;
+  els.forEach(el=>{
+    if(!el.dataset.full)el.dataset.full=el.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').trim();
+    const full=el.dataset.full;
+    el.textContent='';el.classList.add('typing');
+    for(let i=1;i<=full.length;i++){
+      const t=setTimeout(()=>{el.textContent=full.slice(0,i);
+        if(i===full.length)el.classList.remove('typing');},delay+i*55);
+      typeTimers.push(t);
+    }
+    delay+=full.length*55+420;
+  });
+}
 function show(n,back){
   cur=Math.max(0,Math.min(pages.length-1,n));
   pages.forEach((p,idx)=>{p.classList.toggle('active',idx===cur);p.classList.toggle('back',!!back&&idx===cur);});
   [...dots.children].forEach((d,idx)=>d.classList.toggle('on',idx===cur));
+  typePage(pages[cur]);
 }
 let startX=null;
 const book=document.getElementById('book');
@@ -172,8 +194,8 @@ book.addEventListener('touchend',e=>{
 show(0,false);
 // تقليب تلقائي كل 3 ثواني، والسحب للعودة أو التقديم يوقف المؤقت لحظة ثم يكمل
 let autoTimer=null;
-function startAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>{show(cur>=pages.length-1?0:cur+1,false);},5000);}
-function manual(n,back){show(n,back);clearInterval(autoTimer);setTimeout(startAuto,8000);}
+function startAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>{show(cur>=pages.length-1?0:cur+1,false);},9000);}
+function manual(n,back){show(n,back);clearInterval(autoTimer);setTimeout(startAuto,12000);}
 // يبدأ التقليب بعد فتح الغلاف
 // ألعاب نارية خفيفة
 (function fireworks(){
