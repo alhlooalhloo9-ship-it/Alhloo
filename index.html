@@ -40,6 +40,19 @@ table{min-width:0}
  .preview{padding:16px;min-width:0}
  th,td{padding:9px 7px;font-size:12px}
 }
+.share-box{display:grid;gap:10px}.share-box input{width:100%;background:#0d0d10;border:1px solid #444149;border-radius:10px;padding:11px;color:var(--gold2);direction:ltr;text-align:left;font-size:13px}
+.qr-wrap{text-align:center}.qr-wrap img{width:220px;height:220px;background:#fff;border-radius:14px;padding:8px}
+.btn.wa{background:#128c4a;border-color:#128c4a;color:#fff;font-weight:800}
+body.guest{background:#eee7dc}.guest-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.guest-card{max-width:720px;width:100%;min-height:78vh;padding:clamp(28px,7vw,70px);display:flex;flex-direction:column;justify-content:center;text-align:center;border-radius:18px;box-shadow:0 20px 60px #0003}
+.guest-card.gold{background:linear-gradient(145deg,#fffdf7,#f3e9d5);border:5px double #d8b45a;color:#2b2417}
+.guest-card.blue{background:linear-gradient(145deg,#0f2233,#1d3a52);border:5px double #7fb2d9;color:#eaf4fb}
+.guest-card.pink{background:linear-gradient(145deg,#fff5f7,#f9e2e8);border:5px double #d98aa5;color:#4a2432}
+.guest-card h1{font-size:clamp(30px,7vw,52px);margin:20px 0;line-height:1.4}
+.guest-card p{font-size:19px;line-height:2;margin:6px}
+.guest-card .line{height:1px;background:currentColor;opacity:.5;width:60%;margin:18px auto}
+.guest-card .eyebrow{letter-spacing:3px;opacity:.85}
+.guest-card .footer{margin-top:26px;opacity:.85;font-size:15px}
 </style>
 <meta name="alhloo-build" content="studio-2026-10-25"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 </head>
@@ -60,7 +73,7 @@ table{min-width:0}
 </aside>
 <main class="main">
 <header class="top"><div><div class="eyebrow">مساحة عمل خاصة بالمصمم</div><h1 id="pageTitle">لوحة التحكم</h1><div class="muted">صمّم الدعوات، تابع الطلبات، ونظّم شغلك من مكان واحد.</div></div><span class="pill">✦ ALHLOO STUDIO</span></header>
-<div class="notice">تنبيه: هذه نسخة واجهة تجريبية تعمل حالياً على هذا المتصفح. الحفظ محلي على الجهاز فقط؛ تسجيل الدخول الآمن وقاعدة البيانات والروابط العامة الحقيقية تحتاج ربط خدمة خلفية قبل استخدامها مع زبائن حقيقيين.</div>
+<div class="notice">روابط الدعوات صارت شغالة: كل دعوة إلها رابط مستقل بينبعت واتساب ومعه رمز QR، وبيانات الدعوة محفوظة جوات الرابط نفسه. أما الطلبات والزبائن والدفعات فحفظها محلي على هذا الجهاز فقط لحد ما نربط قاعدة بيانات.</div>
 
 <section id="page-home" class="page">
 <div class="grid stats">
@@ -73,7 +86,7 @@ table{min-width:0}
 <div class="card"><h2 class="section-title">ابدأ بسرعة</h2><p class="muted">أنشئ مسودة دعوة، اختر قالباً، ثم سجّل طلب الزبون وتفاصيل الدفع.</p><div class="actions"><button class="btn primary" data-go="editor">＋ تصميم دعوة جديدة</button><button class="btn" data-go="orders">عرض الطلبات</button><button class="btn" data-go="templates">استعراض القوالب</button></div></div>
 <div class="card"><h2 class="section-title">آخر الطلبات</h2><div id="recentOrders" class="empty">لسه ما في طلبات مسجّلة.</div></div>
 </div>
-<div class="card" style="margin-top:16px"><h2 class="section-title">مخطط التطوير</h2><div class="grid form-grid"><div><span class="badge">المرحلة 1</span><p>لوحة عربية متجاوبة وإدارة أولية للبيانات.</p></div><div><span class="badge">المرحلة 2</span><p>محرر دعوات متعدد الصفحات مع حركة وتقليب 3D ومعاينة.</p></div><div><span class="badge">المرحلة 3</span><p>قاعدة بيانات وتسجيل دخول وصلاحيات وتخزين ملفات.</p></div><div><span class="badge">المرحلة 4</span><p>رابط نشر مستقل لكل دعوة ورمز QR ومشاركة.</p></div></div></div>
+<div class="card" style="margin-top:16px"><h2 class="section-title">مخطط التطوير</h2><div class="grid form-grid"><div><span class="badge">المرحلة 1</span><p>لوحة عربية متجاوبة وإدارة أولية للبيانات.</p></div><div><span class="badge">المرحلة 2</span><p>محرر دعوات متعدد الصفحات مع حركة وتقليب 3D ومعاينة.</p></div><div><span class="badge">المرحلة 3</span><p>قاعدة بيانات وتسجيل دخول وصلاحيات وتخزين ملفات.</p></div><div><span class="badge">المرحلة 4 ✅ تمت</span><p>رابط نشر مستقل لكل دعوة ورمز QR ومشاركة واتساب.</p></div></div></div>
 </section>
 
 <section id="page-editor" class="page hidden">
@@ -87,7 +100,12 @@ table{min-width:0}
 <div class="field"><label>المكان</label><input id="invitePlace" placeholder="اسم الصالة أو الموقع"></div>
 <div class="actions"><button class="btn primary" id="saveInvite">حفظ المسودة</button><button class="btn" id="clearInvite">تفريغ الحقول</button><button class="btn" id="exportInvite">تصدير الدعوة HTML</button><button class="btn" id="printInvite">طباعة / حفظ PDF</button></div>
 </div>
-<div class="card"><h2 class="section-title">معاينة مباشرة</h2><div class="preview" id="invitePreview"><div>دعوة خاصة</div><div class="rule"></div><h2 id="pvNames">أحمد ♥ سارة</h2><p id="pvText">بكل الحب والفرح نتشرف بدعوتكم لمشاركتنا أجمل لحظاتنا.</p><p id="pvDate">التاريخ يحدد لاحقاً</p><p id="pvTime">الوقت يحدد لاحقاً</p><p id="pvPlace">المكان يحدد لاحقاً</p><div class="rule"></div><div class="small">حضوركم يزيد فرحتنا</div></div><p class="muted small">المعاينة مباشرة. يمكنك تصدير الدعوة كملف HTML مستقل أو طباعتها وحفظها PDF. الروابط العامة والتخزين السحابي تحتاج خدمة خلفية.</p></div>
+<div class="card"><h2 class="section-title">معاينة مباشرة</h2><div class="preview" id="invitePreview"><div>دعوة خاصة</div><div class="rule"></div><h2 id="pvNames">أحمد ♥ سارة</h2><p id="pvText">بكل الحب والفرح نتشرف بدعوتكم لمشاركتنا أجمل لحظاتنا.</p><p id="pvDate">التاريخ يحدد لاحقاً</p><p id="pvTime">الوقت يحدد لاحقاً</p><p id="pvPlace">المكان يحدد لاحقاً</p><div class="rule"></div><div class="small">حضوركم يزيد فرحتنا</div></div><p class="muted small">المعاينة مباشرة، والرابط تحت بيتحدث مع كل تعديل.</p></div>
+<div class="card"><h2 class="section-title">🔗 رابط الدعوة والمشاركة</h2><div class="share-box">
+<input id="shareLink" readonly dir="ltr">
+<div class="actions"><button class="btn primary" id="copyLink">نسخ الرابط</button><button class="btn wa" id="waShare">مشاركة واتساب</button><button class="btn" id="openLink">فتح الرابط</button></div>
+<div class="qr-wrap"><img id="qrImg" alt="رمز QR للدعوة"><p class="muted small">امسح الرمز لفتح الدعوة، أو حمّله وحطّه على بطاقة مطبوعة.</p><a class="btn" id="qrDownload" download="دعوة-qr.png" target="_blank" rel="noopener">تحميل رمز QR</a></div>
+</div></div>
 <div class="card" style="margin-top:16px"><h2 class="section-title">المسودات المحفوظة</h2><div id="invitesTable" class="empty">ما في مسودات محفوظة بعد.</div></div>
 </div>
 </section>
@@ -138,9 +156,11 @@ $('savePayment').onclick=()=>{if(!data.orders.length){alert('سجّل طلباً
 function table(headers,rows){if(!rows.length)return '<div class="empty">لا توجد بيانات بعد.</div>';return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
 function renderAll(){
 $('statInvites').textContent=data.invites.length;
-$('invitesTable').innerHTML=data.invites.length?table(['العنوان','المناسبة','الأسماء','إجراء'],data.invites.map(v=>'<tr><td>'+esc(v.title)+'</td><td>'+esc(v.type)+'</td><td>'+esc(v.names||'—')+'</td><td><button class="btn" data-load-invite="'+v.id+'">فتح</button> <button class="btn" data-export-invite="'+v.id+'">تصدير</button> <button class="btn danger" data-delete-invite="'+v.id+'">حذف</button></td></tr>')):'<div class="empty">ما في مسودات محفوظة بعد.</div>';
+$('invitesTable').innerHTML=data.invites.length?table(['العنوان','المناسبة','الأسماء','إجراء'],data.invites.map(v=>'<tr><td>'+esc(v.title)+'</td><td>'+esc(v.type)+'</td><td>'+esc(v.names||'—')+'</td><td><button class="btn" data-load-invite="'+v.id+'">فتح</button> <button class="btn" data-export-invite="'+v.id+'">تصدير</button> <button class="btn" data-link-invite="'+v.id+'">نسخ الرابط</button> <button class="btn wa" data-wa-invite="'+v.id+'">واتساب</button> <button class="btn danger" data-delete-invite="'+v.id+'">حذف</button></td></tr>')):'<div class="empty">ما في مسودات محفوظة بعد.</div>';
 $('invitesTable').querySelectorAll('[data-load-invite]').forEach(b=>b.onclick=()=>{const v=data.invites.find(x=>x.id===Number(b.dataset.loadInvite));if(!v)return;const map={inviteTitle:'title',inviteType:'type',inviteStyle:'style',inviteNames:'names',inviteText:'text',inviteDate:'date',inviteTime:'time',invitePlace:'place'};fields.forEach(id=>$(id).value=v[map[id]]||'');preview();go('editor')});
 $('invitesTable').querySelectorAll('[data-export-invite]').forEach(b=>b.onclick=()=>{const v=data.invites.find(x=>x.id===Number(b.dataset.exportInvite));if(v)downloadInvite(v)});
+$('invitesTable').querySelectorAll('[data-link-invite]').forEach(b=>b.onclick=async()=>{const v=data.invites.find(x=>x.id===Number(b.dataset.linkInvite));if(!v)return;try{await navigator.clipboard.writeText(inviteLink(v));alert('اننسخ رابط الدعوة ✅');}catch(e){prompt('انسخ رابط الدعوة:',inviteLink(v));}});
+$('invitesTable').querySelectorAll('[data-wa-invite]').forEach(b=>b.onclick=()=>{const v=data.invites.find(x=>x.id===Number(b.dataset.waInvite));if(!v)return;const msg='💌 دعوة '+(v.type||'')+'\n'+(v.names||'')+'\n'+(v.text||'')+'\n📅 '+(v.date||'')+' · '+(v.time||'')+'\n📍 '+(v.place||'')+'\n\nافتح الدعوة من هالرابط:\n'+inviteLink(v);window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');});
 $('invitesTable').querySelectorAll('[data-delete-invite]').forEach(b=>b.onclick=()=>{if(confirm('حذف هذه المسودة؟')){data.invites=data.invites.filter(x=>x.id!==Number(b.dataset.deleteInvite));persist()}});
 $('statOrders').textContent=data.orders.length;$('statClients').textContent=data.clients.length;$('statMoney').textContent=money(data.orders.reduce((s,o)=>s+o.price,0));
 $('recentOrders').innerHTML=data.orders.length?table(['الزبون','الطلب','الحالة'],data.orders.slice(0,4).map(o=>'<tr><td>'+esc(o.client)+'</td><td>'+esc(o.kind)+'</td><td><span class="badge">'+esc(o.status)+'</span></td></tr>')):'<div class="empty">لسه ما في طلبات مسجّلة.</div>';
@@ -151,6 +171,44 @@ $('paymentOrder').innerHTML=data.orders.map(o=>'<option value="'+o.id+'">'+esc(o
 $('priceSimple').value=data.prices.simple;$('priceMulti').value=data.prices.multi;$('pricePremium').value=data.prices.premium;$('studioName').value=data.settings.name;$('currency').value=data.settings.currency;
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-renderAll();preview();
+
+// ===== رابط دعوة مستقل لكل زبون + واتساب + QR =====
+function encodeInvite(inv){
+  const json=JSON.stringify({t:inv.title,y:inv.type,s:inv.style,n:inv.names,x:inv.text,d:inv.date,h:inv.time,p:inv.place});
+  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeInvite(code){
+  code=code.replace(/-/g,'+').replace(/_/g,'/');
+  while(code.length%4)code+='=';
+  const o=JSON.parse(decodeURIComponent(escape(atob(code))));
+  return {title:o.t||'دعوة خاصة',type:o.y||'مناسبة',style:o.s||'ذهبي فاخر',names:o.n||'أصحاب المناسبة',text:o.x||'',date:o.d||'يحدد لاحقاً',time:o.h||'يحدد لاحقاً',place:o.p||'يحدد لاحقاً'};
+}
+function inviteLink(inv){return location.origin+location.pathname+'#d='+encodeInvite(inv);}
+function refreshShare(){
+  const link=inviteLink(currentInvite());
+  const inp=$('shareLink');if(!inp)return;
+  inp.value=link;
+  const qr='https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&data='+encodeURIComponent(link);
+  $('qrImg').src=qr;$('qrDownload').href=qr;
+}
+const _preview=preview;
+preview=function(){_preview();refreshShare();};
+fields.forEach(id=>$(id).addEventListener('input',refreshShare));
+$('copyLink').onclick=async()=>{const link=$('shareLink').value;try{await navigator.clipboard.writeText(link);alert('اننسخ رابط الدعوة ✅');}catch(e){$('shareLink').select();document.execCommand('copy');alert('اننسخ رابط الدعوة ✅');}};
+$('waShare').onclick=()=>{const inv=currentInvite();const msg='💌 دعوة '+inv.type+'\n'+inv.names+'\n'+inv.text+'\n📅 '+inv.date+' · '+inv.time+'\n📍 '+inv.place+'\n\nافتح الدعوة من هالرابط:\n'+inviteLink(inv);window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');};
+$('openLink').onclick=()=>window.open($('shareLink').value,'_blank');
+// وضع الضيف: فتح الرابط يعرض الدعوة فقط بدون لوحة التحكم
+(function guestMode(){
+  const m=location.hash.match(/#d=([A-Za-z0-9\-_]+)/);
+  if(!m)return;
+  let inv;try{inv=decodeInvite(m[1]);}catch(e){return;}
+  const cls=inv.style==='أزرق ملكي'?'blue':(inv.style==='وردي رومانسي'?'pink':'gold');
+  window.__guest=true;
+  document.title=inv.title;
+  document.body.className='guest';
+  document.body.innerHTML='<div class="guest-wrap"><main class="guest-card '+cls+'"><div class="eyebrow">'+esc(inv.type)+' • بكل الحب</div><div class="line"></div><h1>'+esc(inv.names)+'</h1><p>'+esc(inv.text)+'</p><div class="line"></div><p>📅 '+esc(inv.date)+'<br>◷ '+esc(inv.time)+'<br>⌖ '+esc(inv.place)+'</p><div class="footer">حضوركم يزيد فرحتنا ✦ استوديو الحلو للدعوات الإلكترونية</div></main></div>';
+})();
+
+if(!window.__guest){renderAll();preview();}
 </script>
 </body></html>
