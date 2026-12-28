@@ -158,8 +158,6 @@ function show(n,back){
   pages.forEach((p,idx)=>{p.classList.toggle('active',idx===cur);p.classList.toggle('back',!!back&&idx===cur);});
   [...dots.children].forEach((d,idx)=>d.classList.toggle('on',idx===cur));
 }
-nextBtn.onclick=()=>show(cur+1,false);
-prevBtn.onclick=()=>show(cur-1,true);
 let startX=null;
 const book=document.getElementById('book');
 book.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
