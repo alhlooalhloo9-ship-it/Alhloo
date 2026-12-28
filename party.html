@@ -11,10 +11,10 @@ body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 50
 h1{font-size:clamp(20px,5.5vw,30px);color:#f0abfc;text-shadow:0 0 24px #a855f7;text-align:center}
 .book{flex:1;min-height:0;perspective:1800px;position:relative}.book::after{content:'';position:absolute;top:0;bottom:0;right:0;width:26px;background:linear-gradient(to left,#00000088,transparent);border-radius:0 24px 24px 0;pointer-events:none;z-index:3}
 .page{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:linear-gradient(160deg,#2e1065,#1e1b4b 55%,#0f172a);border:2px solid #a855f7;border-radius:24px;padding:16px;box-shadow:0 30px 70px #000c,inset 0 0 60px #7c3aed33;overflow:hidden}
-.page.active{display:flex;transform-origin:right center;animation:bookIn 1s cubic-bezier(.25,.7,.3,1) both}
-.page.back{transform-origin:left center;animation:bookBack 1s cubic-bezier(.25,.7,.3,1) both}
-@keyframes bookIn{0%{opacity:0;transform:rotateY(-102deg);filter:brightness(.55)}55%{opacity:1;filter:brightness(1.25)}100%{opacity:1;transform:rotateY(0);filter:none}}
-@keyframes bookBack{0%{opacity:0;transform:rotateY(102deg);filter:brightness(.55)}55%{opacity:1;filter:brightness(1.25)}100%{opacity:1;transform:rotateY(0);filter:none}}
+.page.active{display:flex;transform-origin:right center;animation:fadeZoom 1.4s ease both}
+.page.back{transform-origin:left center;animation:fadeZoom 1.4s ease both}
+@keyframes fadeZoom{0%{opacity:0;transform:scale(.94);filter:blur(8px) brightness(1.5)}100%{opacity:1;transform:scale(1);filter:none}}
+
 .page img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;border-radius:18px;border:3px solid #e879f9;box-shadow:0 18px 50px #a855f766}
 .page img.full{object-fit:contain;background:#12071f}
 .role{font-size:clamp(17px,4.5vw,22px);color:#ddd6fe}
@@ -161,8 +161,8 @@ book.addEventListener('touchend',e=>{
 show(0,false);
 // تقليب تلقائي كل 3 ثواني، والسحب للعودة أو التقديم يوقف المؤقت لحظة ثم يكمل
 let autoTimer=null;
-function startAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>{show(cur>=pages.length-1?0:cur+1,false);},3000);}
-function manual(n,back){show(n,back);clearInterval(autoTimer);setTimeout(startAuto,6000);}
+function startAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>{show(cur>=pages.length-1?0:cur+1,false);},5000);}
+function manual(n,back){show(n,back);clearInterval(autoTimer);setTimeout(startAuto,8000);}
 nextBtn.onclick=()=>manual(cur+1,false);
 prevBtn.onclick=()=>manual(cur-1,true);
 // يبدأ التقليب بعد فتح الغلاف
