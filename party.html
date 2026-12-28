@@ -57,7 +57,7 @@ h1{font-size:clamp(20px,5.5vw,30px);color:#f0abfc;text-shadow:0 0 24px #a855f7;t
 .confetti i{position:absolute;top:-24px;width:9px;height:15px;border-radius:3px;animation:fall linear infinite;opacity:.9}
 @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(112vh) rotate(720deg)}}
 
-.open-cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4c1d95,#12071f 65%,#07030f);text-align:center;padding:24px;cursor:pointer;transition:opacity .7s,transform .7s}
+.open-cover{display:none!important;position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#4c1d95,#12071f 65%,#07030f);text-align:center;padding:24px;cursor:pointer;transition:opacity .7s,transform .7s}
 .open-cover.gone{opacity:0;transform:scale(1.08);pointer-events:none}
 .open-card{border:2px solid #a855f7;border-radius:26px;padding:38px 28px;background:#1e1b4b99;box-shadow:0 30px 80px #000c;animation:floaty 3.5s ease-in-out infinite;max-width:420px;width:100%}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -250,13 +250,8 @@ volUp.onclick=()=>setVol(Number(volRange.value)+10);
 volDown.onclick=()=>setVol(Number(volRange.value)-10);
 playBtn.onclick=()=>{if(music.paused){music.play();playBtn.textContent='⏸️';}else{music.pause();playBtn.textContent='▶️';}};
 music.play().then(()=>playBtn.textContent='⏸️').catch(()=>{});
-const openCover=document.getElementById('openCover');
-openCover.addEventListener('click',()=>{
-  music.play().then(()=>playBtn.textContent='⏸️').catch(()=>{});
-  openCover.classList.add('gone');
-  setTimeout(()=>openCover.remove(),750);
-  show(0,false);startAuto();
-});
+show(0,false);startAuto();
+music.play().then(()=>playBtn.textContent='⏸️').catch(()=>{});
 document.addEventListener('pointerdown',function once(){if(music.paused){music.play().then(()=>playBtn.textContent='⏸️').catch(()=>{});}document.removeEventListener('pointerdown',once);});
 </script>
 </body>
