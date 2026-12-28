@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة زفاف أحمد وسارة | استوديو الحلو</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#0b0b0d;color:#f7f3e9;min-height:100vh;overflow-x:hidden}
+.sparkle{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#f1d99288,transparent),radial-gradient(2px 2px at 80% 20%,#f1d99266,transparent),radial-gradient(1.5px 1.5px at 60% 70%,#f1d99277,transparent),radial-gradient(1.5px 1.5px at 35% 85%,#f1d99255,transparent),radial-gradient(2px 2px at 90% 60%,#f1d99266,transparent);animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+.cover{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center;transition:opacity .8s,transform .8s}
+.cover.open{opacity:0;transform:scale(1.06);pointer-events:none;position:absolute;inset:0}
+.envelope{width:min(88vw,420px);aspect-ratio:4/3;background:linear-gradient(155deg,#211c12,#15130e);border:2px solid #d8b45a;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 30px 80px #000c;cursor:pointer;animation:floaty 3.5s ease-in-out infinite;padding:24px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.seal{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1d992,#b38a36);display:grid;place-items:center;font-size:38px;box-shadow:0 10px 30px #d8b45a55}
+.cover h1{font-size:26px;color:#f1d992}
+.cover p{color:#b5b0a5}
+.tap{color:#d8b45a;font-weight:800;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.invite{display:none;min-height:100vh;padding:26px 16px 60px}
+.invite.show{display:block;animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.card{max-width:680px;margin:auto;background:linear-gradient(160deg,#fffdf7,#f3e9d5);color:#2b2417;border:5px double #d8b45a;border-radius:22px;padding:clamp(30px,7vw,64px);text-align:center;box-shadow:0 30px 80px #000a}
+.eyebrow{letter-spacing:3px;color:#80601f;font-size:14px}
+.line{height:1px;background:#d8b45a;width:60%;margin:20px auto}
+.names{font-size:clamp(34px,8vw,56px);color:#80601f;line-height:1.5}
+.text{font-size:19px;line-height:2.1}
+.details{font-size:19px;line-height:2.2;font-weight:700}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+.count div{background:#21190d;color:#f1d992;border-radius:14px;padding:14px 4px}
+.count b{display:block;font-size:28px}
+.count span{font-size:13px;color:#d8c9a3}
+.btns{display:grid;gap:12px;margin-top:26px}
+.btn{display:block;text-decoration:none;padding:16px;border-radius:14px;font-size:18px;font-weight:800;border:none;cursor:pointer;font-family:inherit}
+.btn.map{background:#21190d;color:#f1d992}
+.btn.rsvp{background:#128c4a;color:#fff}
+.btn.music{background:transparent;border:2px solid #d8b45a;color:#80601f}
+.footer{margin-top:28px;color:#80601f;font-size:15px}
+@media(max-width:420px){.count b{font-size:22px}.text,.details{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="sparkle"></div>
+
+<section class="cover" id="cover">
+  <div class="envelope" id="envelope" role="button" aria-label="افتح الدعوة">
+    <div class="seal">💌</div>
+    <h1>دعوة خاصة</h1>
+    <p>أحمد ♥ سارة</p>
+    <div class="tap">اضغط لفتح الدعوة ✦</div>
+  </div>
+</section>
+
+<main class="invite" id="invite">
+  <div class="card">
+    <div class="eyebrow">دعوة زفاف • بكل الحب</div>
+    <div class="line"></div>
+    <div class="names">أحمد ♥ سارة</div>
+    <p class="text">بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر في حفل زفافنا، وحضوركم يزيد فرحتنا ويُتمّ سعادتنا.</p>
+    <div class="line"></div>
+    <div class="count" aria-label="العد التنازلي">
+      <div><b id="cdD">0</b><span>يوم</span></div>
+      <div><b id="cdH">0</b><span>ساعة</span></div>
+      <div><b id="cdM">0</b><span>دقيقة</span></div>
+      <div><b id="cdS">0</b><span>ثانية</span></div>
+    </div>
+    <p class="details">📅 الجمعة 19 شباط 2027<br>◷ الساعة 7 مساءً<br>⌖ صالة الأفراح</p>
+    <div class="btns">
+      <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=%D8%B5%D8%A7%D9%84%D8%A9+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AD" target="_blank" rel="noopener">📍 موقع القاعة على الخريطة</a>
+      <a class="btn rsvp" href="https://wa.me/963968688718?text=%D8%A3%D8%A4%D9%83%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D8%A5%D9%86%20%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D9%84%D9%87%20%F0%9F%92%8C" target="_blank" rel="noopener">✅ تأكيد الحضور واتساب</a>
+      <button class="btn music" id="musicBtn" type="button">🎵 تشغيل موسيقى هادية</button>
+    </div>
+    <div class="footer">حضوركم يزيد فرحتنا ✦ استوديو الحلو للدعوات الإلكترونية</div>
+  </div>
+</main>
+
+<script>
+const cover=document.getElementById('cover'),invite=document.getElementById('invite');
+document.getElementById('envelope').addEventListener('click',()=>{
+  cover.classList.add('open');
+  setTimeout(()=>{cover.style.display='none';invite.classList.add('show');window.scrollTo(0,0);},650);
+});
+// العد التنازلي
+const target=new Date('2027-02-19T19:00:00+03:00').getTime();
+function tick(){
+  let diff=Math.max(0,target-Date.now());
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  cdD.textContent=d;cdH.textContent=h;cdM.textContent=m;cdS.textContent=s;
+}
+tick();setInterval(tick,1000);
+// موسيقى هادية مولّدة داخل المتصفح (بدون ملف خارجي)
+let audioCtx=null,musicTimer=null,playing=false;
+const notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
+let noteI=0;
+function playNote(){
+  if(!audioCtx)return;
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';o.frequency.value=notes[noteI++%notes.length];
+  g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.12,audioCtx.currentTime+0.15);
+  g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+1.6);
+  o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.7);
+}
+document.getElementById('musicBtn').addEventListener('click',function(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(playing){clearInterval(musicTimer);playing=false;this.textContent='🎵 تشغيل موسيقى هادية';}
+  else{audioCtx.resume();playNote();musicTimer=setInterval(playNote,1700);playing=true;this.textContent='⏸️ إيقاف الموسيقى';}
+});
+</script>
+</body>
+</html>
