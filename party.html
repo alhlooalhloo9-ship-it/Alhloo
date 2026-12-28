@@ -60,6 +60,20 @@ h1{font-size:clamp(20px,5.5vw,30px);color:#f0abfc;text-shadow:0 0 24px #a855f7;t
 .open-title{font-size:30px;font-weight:900;color:#f0abfc;text-shadow:0 0 24px #a855f7;line-height:1.6;margin:10px 0}
 .open-tap{font-size:19px;font-weight:900;color:#facc15;animation:pulse 1.5s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+.page.singer{background:linear-gradient(165deg,#500724,#831843 55%,#1e1b4b);border-color:#f472b6}
+.page.singer img{border-color:#f9a8d4;border-radius:50% 50% 24px 24px/38% 38% 24px 24px;box-shadow:0 18px 50px #ec489977}
+.page.singer .role{background:#ec4899;color:#fff;padding:6px 20px;border-radius:50px;font-weight:900}
+.page.organ{background:linear-gradient(165deg,#082f49,#0c4a6e 55%,#111827);border-color:#38bdf8}
+.page.organ img{border-color:#7dd3fc;border-radius:24px 24px 50% 50%/24px 24px 34% 34%;box-shadow:0 18px 50px #0ea5e977}
+.page.organ .role{background:#0284c7;color:#fff;padding:6px 20px;border-radius:50px;font-weight:900}
+.keys{display:flex;gap:3px;width:88%;height:34px;flex:0 0 auto}
+.keys i{flex:1;background:linear-gradient(#fff,#cbd5e1);border-radius:0 0 5px 5px;position:relative}
+.keys i:nth-child(2n)::after{content:'';position:absolute;top:0;right:-32%;width:58%;height:60%;background:#0f172a;border-radius:0 0 4px 4px;z-index:1}
+.mics{font-size:26px;letter-spacing:14px;flex:0 0 auto}
+.countbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;background:#1e1b4bee;border:2px solid #a855f7;border-radius:16px;padding:9px 12px;font-size:14px;color:#ddd6fe;box-shadow:0 14px 36px #000a}
+.countbar b{color:#facc15;font-size:16px}
+.countbar .cd b{color:#f0abfc;font-size:17px}
 </style>
 </head>
 <body>
@@ -81,18 +95,18 @@ h1{font-size:clamp(20px,5.5vw,30px);color:#f0abfc;text-shadow:0 0 24px #a855f7;t
 <div class="date">29\12</div>
 </section>
 
-<section class="page">
+<section class="page singer">
 <img data-img="singer" alt="الفنان محمد الناجي">
 <div class="role">🎤 مع الفنان المطرب</div>
 <div class="name">محمد الناجي</div>
-<div class="work">صوت الحفلة ونجم السهرة<br>أجمل الأغاني والطرب الأصيل</div>
+<div class="mics">🎤🎶🎤</div><div class="work">صوت الحفلة ونجم السهرة<br>أجمل الأغاني والطرب الأصيل</div>
 </section>
 
-<section class="page">
+<section class="page organ">
 <img data-img="organ" alt="المايسترو محمد درة أبو أحمد">
 <div class="role">🎹 والعازف المايسترو</div>
 <div class="name blue">محمد درة<br>أبو أحمد</div>
-<div class="work">ملك الأورغ وملك الحفلات<br>هجوم الحفلة وإيقاعها</div>
+<div class="work">ملك الأورغ وملك الحفلات<br>هجوم الحفلة وإيقاعها</div><div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 
 <section class="page">
@@ -119,10 +133,7 @@ h1{font-size:clamp(20px,5.5vw,30px);color:#f0abfc;text-shadow:0 0 24px #a855f7;t
 </section>
 
 </div>
-<div class="nav">
-<button id="prevBtn" type="button">◀ السابقة</button>
-<button id="nextBtn" type="button">التالية ▶</button>
-</div>
+<div class="countbar"><span>📅 الثلاثاء <b>29\12</b></span><span class="cd">⏳ باقي <b id="cbD">0</b> يوم و<b id="cbH">0</b>:<b id="cbM">0</b>:<b id="cbS">0</b></span></div>
 <div class="dots" id="dots"></div>
 <div class="audiobar">
 <button id="playBtn" type="button" aria-label="تشغيل أو إيقاف الصوت">▶️</button>
@@ -146,7 +157,6 @@ function show(n,back){
   cur=Math.max(0,Math.min(pages.length-1,n));
   pages.forEach((p,idx)=>{p.classList.toggle('active',idx===cur);p.classList.toggle('back',!!back&&idx===cur);});
   [...dots.children].forEach((d,idx)=>d.classList.toggle('on',idx===cur));
-  prevBtn.disabled=cur===0;nextBtn.disabled=cur===pages.length-1;
 }
 nextBtn.onclick=()=>show(cur+1,false);
 prevBtn.onclick=()=>show(cur-1,true);
@@ -163,8 +173,6 @@ show(0,false);
 let autoTimer=null;
 function startAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>{show(cur>=pages.length-1?0:cur+1,false);},5000);}
 function manual(n,back){show(n,back);clearInterval(autoTimer);setTimeout(startAuto,8000);}
-nextBtn.onclick=()=>manual(cur+1,false);
-prevBtn.onclick=()=>manual(cur-1,true);
 // يبدأ التقليب بعد فتح الغلاف
 // فقاعات وقصاصات احتفال دائمة
 (function celebrate(){
@@ -182,7 +190,9 @@ prevBtn.onclick=()=>manual(cur-1,true);
 const target=new Date('2026-12-29T00:00:00+03:00').getTime();
 function tick(){let diff=Math.max(0,target-Date.now());
   cdD.textContent=Math.floor(diff/864e5);cdH.textContent=Math.floor(diff/36e5)%24;
-  cdM.textContent=Math.floor(diff/6e4)%60;cdS.textContent=Math.floor(diff/1e3)%60;}
+  cdM.textContent=Math.floor(diff/6e4)%60;cdS.textContent=Math.floor(diff/1e3)%60;
+  cbD.textContent=cdD.textContent;cbH.textContent=String(cdH.textContent).padStart(2,'0');
+  cbM.textContent=String(cdM.textContent).padStart(2,'0');cbS.textContent=String(cdS.textContent).padStart(2,'0');}
 tick();setInterval(tick,1000);
 const playBtn=document.getElementById('playBtn'),volRange=document.getElementById('volRange'),volLbl=document.getElementById('volLbl');
 function setVol(v){v=Math.max(0,Math.min(100,v));volRange.value=v;music.volume=v/100;volLbl.textContent=v+'%';}
